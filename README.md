@@ -1,4 +1,4 @@
-# Piechota Frenzy — backup workflow (2026-07-26)
+# backup workflow (2026-07-26)
 
 To jest migawka konfiguracji pracy agentów, dokumentacji sterującej i aktywnych
 specyfikacji. Nie aktualizuje się razem z projektem.
