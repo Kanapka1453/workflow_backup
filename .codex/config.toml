@@ -1,0 +1,50 @@
+#:schema https://developers.openai.com/codex/config-schema.json
+
+default_permissions = ":read-only"
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 3
+
+[features]
+multi_agent_v2 = true
+
+[permissions.balance-analyst]
+description = "Read-only balance analysis with one explicit transient report."
+
+[permissions.balance-analyst.filesystem]
+":minimal" = "read"
+
+[permissions.balance-analyst.filesystem.":workspace_roots"]
+"." = "read"
+"docs/BALANCE_REVIEW.md" = "write"
+
+[permissions.balance-analyst.network]
+enabled = false
+
+[permissions.plan-keeper]
+description = "Read the project and maintain only ROADMAP plus active increment specs."
+
+[permissions.plan-keeper.filesystem]
+":minimal" = "read"
+
+[permissions.plan-keeper.filesystem.":workspace_roots"]
+"." = "read"
+"docs/ROADMAP.md" = "write"
+"docs/spec" = "write"
+"docs/spec/archive" = "read"
+
+[permissions.plan-keeper.network]
+enabled = false
+
+[permissions.increment-implementer]
+description = "Implement one increment while keeping Kiro and agent configuration read-only."
+extends = ":workspace"
+
+[permissions.increment-implementer.filesystem.":workspace_roots"]
+".kiro" = "read"
+".agents" = "read"
+".codex" = "read"
+
+[permissions.increment-implementer.network]
+enabled = false
